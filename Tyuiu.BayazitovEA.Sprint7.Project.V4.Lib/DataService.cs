@@ -11,7 +11,7 @@ namespace Tyuiu.BayazitovEA.Sprint7.Project.V4.Lib
             public string Author;
             public string Title;
             public int Year;
-            public decimal Price;
+            public int Price;
         }
 
         public List<Book> LoadBooks(string filePath)
@@ -35,7 +35,7 @@ namespace Tyuiu.BayazitovEA.Sprint7.Project.V4.Lib
                     if (int.TryParse(parts[2], out int year))
                         book.Year = year;
 
-                    if (decimal.TryParse(parts[3], out decimal price))
+                    if (int.TryParse(parts[3], out int price))
                         book.Price = price;
 
                     books.Add(book);
@@ -119,7 +119,7 @@ namespace Tyuiu.BayazitovEA.Sprint7.Project.V4.Lib
             return sorted;
         }
 
-        public List<Book> AddBook(List<Book> books, string author, string title, int year, decimal price)
+        public List<Book> AddBook(List<Book> books, string author, string title, int year, int price)
         {
             Book newBook = new Book
             {
@@ -133,9 +133,9 @@ namespace Tyuiu.BayazitovEA.Sprint7.Project.V4.Lib
             return books;
         }
 
-        public decimal TotalPrice(List<Book> books)
+        public int TotalPrice(List<Book> books)
         {
-            decimal total = 0;
+            int total = 0;
             foreach (Book book in books)
                 total += book.Price;
             return total;

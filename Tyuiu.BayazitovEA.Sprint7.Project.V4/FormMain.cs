@@ -29,6 +29,68 @@ namespace LibraryApp
             chartYear_BEA.Series.Add(series);
         }
 
+        private void FormMain_Load(object sender, EventArgs e)
+        {
+
+            AdjustDataGridViewColumns();
+        }
+
+        private void FormMain_Resize(object sender, EventArgs e)
+        {
+         
+            AdjustDataGridViewColumns();
+
+         
+            ArrangeButtonsInPanel();
+        }
+
+      
+        private void AdjustDataGridViewColumns()
+        {
+            if (dataGridViewBooks_BEA.Columns.Count > 0)
+            {
+                int totalWidth = dataGridViewBooks_BEA.Width - 40; 
+
+
+            }
+        }
+
+
+        private void ArrangeButtonsInPanel()
+        {
+            int panelWidth = panelTop.Width;
+            int buttonCount = panelTop.Controls.Count;
+            int buttonWidth = 80;
+            int spacing = 5;
+
+
+            int buttonsPerRow = Math.Max(1, (panelWidth - spacing) / (buttonWidth + spacing));
+
+            int currentX = spacing;
+            int currentY = spacing;
+
+            for (int i = 0; i < buttonCount; i++)
+            {
+                var button = panelTop.Controls[i] as Button;
+                if (button != null)
+                {
+                    button.Location = new Point(currentX, currentY);
+                    button.Width = buttonWidth;
+
+                    currentX += buttonWidth + spacing;
+
+                    if (currentX + buttonWidth + spacing > panelWidth && i < buttonCount - 1)
+                    {
+                        currentX = spacing;
+                        currentY += button.Height + spacing;
+                    }
+                }
+            }
+
+            panelTop.Height = currentY + 30; 
+        }
+
+        // Загрузка книг
         private void buttonLoad_BEA_Click(object sender, EventArgs e)
         {
             if (openFileDialogLoad_BEA.ShowDialog() == DialogResult.OK)
@@ -51,9 +113,12 @@ namespace LibraryApp
                 }
 
                 labelCount_BEA.Text = $"Книг: {books.Count}";
+
+
             }
         }
 
+        // Сохранение книг
         private void buttonSave_BEA_Click(object sender, EventArgs e)
         {
             if (books.Count == 0) return;
@@ -65,6 +130,7 @@ namespace LibraryApp
             }
         }
 
+        // Добавление книги
         private void buttonAdd_BEA_Click(object sender, EventArgs e)
         {
             string author = Microsoft.VisualBasic.Interaction.InputBox("Введите автора:", "Добавить книгу");
@@ -77,7 +143,7 @@ namespace LibraryApp
             if (!int.TryParse(yearText, out int year)) year = DateTime.Now.Year;
 
             string priceText = Microsoft.VisualBasic.Interaction.InputBox("Введите цену:", "Добавить книгу");
-            if (!decimal.TryParse(priceText, out decimal price)) price = 0;
+            if (!int.TryParse(priceText, out int price)) price = 0;
 
             DataService.Book newBook = new DataService.Book
             {
@@ -92,6 +158,7 @@ namespace LibraryApp
             labelCount_BEA.Text = $"Книг: {books.Count}";
         }
 
+        // Поиск книг
         private void buttonSearch_BEA_Click(object sender, EventArgs e)
         {
             string searchText = textBoxSearch_BEA.Text.ToLower();
@@ -121,7 +188,8 @@ namespace LibraryApp
 
             labelCount_BEA.Text = $"Найдено: {found}";
         }
-        //СОРТИРОВКИ
+
+        // Сортировка по автору
         private void buttonSortAuthor_BEA_Click(object sender, EventArgs e)
         {
             if (books.Count == 0) return;
@@ -146,6 +214,7 @@ namespace LibraryApp
             }
         }
 
+        // Сортировка по году
         private void buttonSortYear_BEA_Click(object sender, EventArgs e)
         {
             if (books.Count == 0) return;
@@ -170,6 +239,7 @@ namespace LibraryApp
             }
         }
 
+        // Сортировка по цене
         private void buttonSortPrice_BEA_Click(object sender, EventArgs e)
         {
             if (books.Count == 0) return;
@@ -193,7 +263,8 @@ namespace LibraryApp
                 dataGridViewBooks_BEA.Rows.Add(book.Author, book.Title, book.Year, book.Price);
             }
         }
-        //ГРАФИК
+
+        // Построение графика
         private void buttonCharts_BEA_Click(object sender, EventArgs e)
         {
             if (books.Count == 0)
@@ -202,9 +273,7 @@ namespace LibraryApp
                 return;
             }
 
-
             chartYear_BEA.Series[0].Points.Clear();
-
 
             for (int i = 0; i < books.Count; i++)
             {
@@ -220,6 +289,7 @@ namespace LibraryApp
             }
         }
 
+        // Статистика
         private void buttonStats_BEA_Click(object sender, EventArgs e)
         {
             if (books.Count == 0)
@@ -249,6 +319,7 @@ namespace LibraryApp
                 "Статистика");
         }
 
+        // Очистка
         private void buttonClear_BEA_Click(object sender, EventArgs e)
         {
             books.Clear();
@@ -258,13 +329,18 @@ namespace LibraryApp
             labelCount_BEA.Text = "Книг: 0";
         }
 
+        // Информация
         private void buttonHelp_BEA_Click(object sender, EventArgs e)
         {
-
             FormInstructions formInstructions = new FormInstructions();
             formInstructions.ShowDialog();
             formInstructions.Dispose();
         }
 
+        // Выход
+        private void buttonExit_BEA_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

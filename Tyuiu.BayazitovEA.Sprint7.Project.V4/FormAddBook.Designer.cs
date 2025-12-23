@@ -18,7 +18,7 @@ namespace LibraryApp
 
         private void InitializeComponent()
         {
-            // Создаем компоненты
+
             labelAuthor = new Label();
             textBoxAuthor = new TextBox();
 
@@ -34,7 +34,7 @@ namespace LibraryApp
             buttonAdd = new Button();
             buttonCancel = new Button();
 
-            // Настройка формы
+
             this.Text = "Добавить книгу";
             this.Size = new Size(350, 220);
             this.StartPosition = FormStartPosition.CenterParent;
@@ -42,7 +42,6 @@ namespace LibraryApp
             this.MaximizeBox = false;
             this.MinimizeBox = false;
 
-            // Автор
             labelAuthor.Text = "Автор:";
             labelAuthor.Location = new Point(20, 20);
             labelAuthor.Size = new Size(80, 20);
@@ -50,7 +49,7 @@ namespace LibraryApp
             textBoxAuthor.Location = new Point(110, 20);
             textBoxAuthor.Size = new Size(200, 20);
 
-            // Название книги
+
             labelBookTitle.Text = "Название:";
             labelBookTitle.Location = new Point(20, 50);
             labelBookTitle.Size = new Size(80, 20);
@@ -58,7 +57,7 @@ namespace LibraryApp
             textBoxBookTitle.Location = new Point(110, 50);
             textBoxBookTitle.Size = new Size(200, 20);
 
-            // Год
+   
             labelYear.Text = "Год:";
             labelYear.Location = new Point(20, 80);
             labelYear.Size = new Size(80, 20);
@@ -67,7 +66,7 @@ namespace LibraryApp
             textBoxYear.Size = new Size(100, 20);
             textBoxYear.Text = DateTime.Now.Year.ToString();
 
-            // Цена
+
             labelPrice.Text = "Цена:";
             labelPrice.Location = new Point(20, 110);
             labelPrice.Size = new Size(80, 20);
@@ -76,17 +75,17 @@ namespace LibraryApp
             textBoxPrice.Size = new Size(100, 20);
             textBoxPrice.Text = "0";
 
-            // Кнопка Добавить
+
             buttonAdd.Text = "Добавить";
             buttonAdd.Location = new Point(80, 150);
             buttonAdd.Size = new Size(90, 30);
 
-            // Кнопка Отмена
+
             buttonCancel.Text = "Отмена";
             buttonCancel.Location = new Point(180, 150);
             buttonCancel.Size = new Size(90, 30);
 
-            // Добавляем все элементы на форму
+
             this.Controls.Add(labelAuthor);
             this.Controls.Add(textBoxAuthor);
             this.Controls.Add(labelBookTitle);
@@ -99,7 +98,7 @@ namespace LibraryApp
             this.Controls.Add(buttonCancel);
         }
 
-        // Объявление компонентов
+
         private Label labelAuthor;
         private TextBox textBoxAuthor;
         private Label labelBookTitle;
